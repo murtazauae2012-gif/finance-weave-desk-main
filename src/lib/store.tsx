@@ -324,11 +324,11 @@ const seedExpenses: Expense[] = [
 ];
 
 const seedSettings: Settings = {
-  companyName: "Meridian Fabrications LLC",
+  companyN "IRON PEAK ALUMINIUM AND GLASS WORKS LLC "
   companyTagline: "Aluminum Fabrication & Custom Glass Works",
   companyAddress: "Mussafah Industrial Area, Abu Dhabi, United Arab Emirates",
-  companyPhone: "+971 2 550 6323",
-  companyEmail: "help@meridianfab.ae",
+  companyPhone: "+91 2 550 6323",
+  compan[EMAIL_ADDRESS]ianfab.ae",
   currency: "AED",
   vatRate: 5,
   bankDetails: "Account Name: Iron Peak Aluminium & Glass L.L.C  •  Emirates NBD  •  A/C: 1023 4455 6677  •  IBAN: AE12 0260 0010 2344 5566 778",
@@ -523,17 +523,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     convertQuoteToInvoice: (id) => {
       const q = quotations.find((x) => x.id === id);
       if (!q) return null;
-       const client = clients.find((item) => item.id === q.clientId);
+      const client = clients.find((item) => item.id === q.clientId);
       const no = settings.nextInvoiceNo;
       const inv: Invoice = {
         id: `IV-${Date.now()}`, no, date: new Date().toISOString().slice(0, 10),
         clientId: q.clientId, projectName: q.projectName, lpoNo: "", lpoValue: quoteTotal(q),
         quotationId: q.id, quotationNo: q.no,
-         contactPerson: q.contactPerson ?? client?.contact,
-         trnNo: q.trnNo ?? client?.trnNo,
-         dueDate: q.validUntil,
-         notes: q.notes,
-         prePrintedLetterhead: q.prePrintedLetterhead,
+        contactPerson: q.contactPerson ?? client?.contact,
+        trnNo: q.trnNo ?? client?.trnNo,
+        dueDate: q.validUntil,
+        notes: q.notes,
+        prePrintedLetterhead: q.prePrintedLetterhead,
         items: q.items.map((item) => ({ ...item })), taxRate: q.taxRate, payments: [],
       };
       setInvoices((prev) => [...prev, inv]);
