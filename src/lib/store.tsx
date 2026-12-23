@@ -324,11 +324,11 @@ const seedExpenses: Expense[] = [
 ];
 
 const seedSettings: Settings = {
-  companyN "IRON PEAK ALUMINIUM AND GLASS WORKS LLC "
+  companyName "IRON PEAK ALUMINIUM AND GLASS WORKS LLC"
   companyTagline: "Aluminum Fabrication & Custom Glass Works",
   companyAddress: "Mussafah Industrial Area, Abu Dhabi, United Arab Emirates",
   companyPhone: "+91 2 550 6323",
-  compan[EMAIL_ADDRESS]ianfab.ae",
+  companyEmail[EMAIL_ADDRESS]help@ironpeakae.com",
   currency: "AED",
   vatRate: 5,
   bankDetails: "Account Name: Iron Peak Aluminium & Glass L.L.C  •  Emirates NBD  •  A/C: 1023 4455 6677  •  IBAN: AE12 0260 0010 2344 5566 778",
