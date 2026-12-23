@@ -1,0 +1,336 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-modal-accent: var(--modal-accent);
+  --color-modal-accent-foreground: var(--modal-accent-foreground);
+  --color-modal-accent-soft: var(--modal-accent-soft);
+}
+
+:root {
+  /* Yearly export uses the existing document palette, independent of screen theme. */
+  --yearly-pdf-header: #0f766e;
+  --yearly-pdf-banner: #0f172a;
+  --yearly-pdf-ink: #222222;
+  --yearly-pdf-paper: #ffffff;
+  --yearly-pdf-border: #cccccc;
+  --radius: 0.625rem;
+  --background: oklch(0.98 0.005 200);
+  --foreground: oklch(0.22 0.02 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.02 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.02 240);
+  --primary: oklch(0.62 0.12 195);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-glow: oklch(0.72 0.14 190);
+  --modal-accent: oklch(0.55 0.24 295);
+  --modal-accent-foreground: oklch(0.99 0 0);
+  --modal-accent-soft: oklch(0.96 0.025 295);
+  --secondary: oklch(0.95 0.01 210);
+  --secondary-foreground: oklch(0.28 0.03 235);
+  --muted: oklch(0.95 0.008 220);
+  --muted-foreground: oklch(0.5 0.02 235);
+  --accent: oklch(0.92 0.04 195);
+  --accent-foreground: oklch(0.28 0.05 220);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.65 0.15 155);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.75 0.15 75);
+  --warning-foreground: oklch(0.22 0.02 240);
+  --border: oklch(0.9 0.01 220);
+  --input: oklch(0.9 0.01 220);
+  --ring: oklch(0.62 0.12 195);
+  --chart-1: oklch(0.62 0.12 195);
+  --chart-2: oklch(0.55 0.14 165);
+  --chart-3: oklch(0.7 0.15 75);
+  --chart-4: oklch(0.6 0.2 25);
+  --chart-5: oklch(0.5 0.1 260);
+  --sidebar: oklch(0.22 0.02 240);
+  --sidebar-foreground: oklch(0.88 0.01 220);
+  --sidebar-primary: oklch(0.62 0.12 195);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.28 0.025 235);
+  --sidebar-accent-foreground: oklch(0.98 0.005 200);
+  --sidebar-border: oklch(0.3 0.02 235);
+  --sidebar-ring: oklch(0.62 0.12 195);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-charcoal: linear-gradient(180deg, oklch(0.22 0.02 240), oklch(0.18 0.02 240));
+  --shadow-elevated: 0 10px 30px -12px oklch(0.22 0.02 240 / 0.25);
+  --shadow-card: 0 1px 3px oklch(0.22 0.02 240 / 0.06), 0 1px 2px oklch(0.22 0.02 240 / 0.04);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --modal-accent: oklch(0.72 0.18 295);
+  --modal-accent-foreground: oklch(0.16 0.03 295);
+  --modal-accent-soft: oklch(0.28 0.07 295);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Letterhead mode: hide digital header, push content below pre-printed logo */
+.print-dialog.letterhead-mode .digital-header {
+  display: none !important;
+}
+.print-dialog.letterhead-mode .print-sheet {
+  padding-top: var(--letterhead-top, 45mm) !important;
+}
+
+/* Centered document-type title (TAX INVOICE / QUOTATION / STATEMENT).
+   Hidden in the normal digital-header view, where the dark banner already shows
+   the document type, so that layout is unchanged. */
+.document-title {
+  display: none;
+}
+.print-dialog.letterhead-mode .document-title {
+  display: block;
+}
+
+/* Custom uploaded letterhead image: hidden by default, layered behind the sheet in letterhead mode */
+.letterhead-bg {
+  display: none;
+}
+.print-dialog.letterhead-mode .letterhead-bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Typography & Layout settings affect only item-based business documents. */
+.typography-document .document-items-table {
+  font-size: var(--document-font-size, 14px);
+}
+.typography-document .document-items-table .document-cell-head {
+  font-size: 0.85em;
+}
+.typography-document .document-items-table .document-cell-body {
+  font-size: 1em;
+  padding-top: var(--document-row-y, 6px);
+  padding-bottom: var(--document-row-y, 6px);
+}
+.typography-document .document-copy {
+  font-size: 1em;
+}
+.typography-document > :not(.digital-header):not(.document-title) {
+  font-size: inherit;
+}
+.typography-document > :not(.digital-header):not(.document-title) :is(td, div, ol) {
+  font-size: inherit;
+}
+.document-table-continuation {
+  break-before: page;
+  page-break-before: always;
+  margin-top: 10mm;
+}
+
+/* Print / PDF export: hide app UI and render only the .print-sheet (A4) */
+@media print {
+  @page { size: A4; margin: 12mm 0; @bottom-right { content: "Page " counter(page) " of " counter(pages); padding-right: 12mm; font-size: 8pt; color: #64748b; } }
+  @page statement-landscape { size: A4 landscape; margin: 12mm 0; @bottom-right { content: "Page " counter(page) " of " counter(pages); padding-right: 12mm; font-size: 8pt; color: #64748b; } }
+  /* Full-bleed pages so an uploaded letterhead image can cover the whole sheet */
+  @page letterhead-portrait { size: A4; margin: 0; }
+  @page letterhead-landscape { size: A4 landscape; margin: 0; }
+
+  html, body {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  /* Hide all app UI completely so the sheet starts at the top of page 1 */
+  .no-print { display: none !important; }
+  .print-dialog > button { display: none !important; }
+  body > *:not(:has(.print-sheet)) { display: none !important; }
+  body * { visibility: hidden !important; }
+
+  .print-dialog, .print-dialog *,
+  .print-sheet, .print-sheet * { visibility: visible !important; }
+
+  /* Neutralize the dialog so the sheet is not clipped or offset */
+  .print-dialog {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    display: block !important;
+    /* Tailwind v4 translate utility uses the standalone `translate` property */
+    translate: 0 0 !important;
+  }
+
+  .print-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 var(--page-right, 12mm) 0 var(--page-left, 12mm) !important;
+    margin: 0 !important;
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-sheet-landscape {
+    page: statement-landscape;
+  }
+
+  /* Uploaded letterhead: page margins move into the sheet padding so the image
+     can bleed to the edges of the printed page. */
+  .print-dialog.has-letterhead-image .print-sheet {
+    page: letterhead-portrait;
+    padding: var(--letterhead-top, 45mm) var(--page-right, 12mm) 12mm var(--page-left, 12mm) !important;
+  }
+  .print-dialog.has-letterhead-image .print-sheet-landscape {
+    page: letterhead-landscape;
+  }
+  .print-dialog.has-letterhead-image .letterhead-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 297mm;
+    object-fit: fill;
+  }
+  .print-dialog.has-letterhead-image .print-sheet-landscape .letterhead-bg {
+    height: 210mm;
+  }
+
+  .document-table-continuation {
+    margin-top: 0;
+  }
+
+  .print-sheet .document-items-table {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .print-sheet table,
+  .print-sheet tr,
+  .print-sheet td,
+  .print-sheet th,
+  .print-sheet .avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}

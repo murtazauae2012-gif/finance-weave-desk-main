@@ -1,0 +1,13 @@
+- [x] Add and verify default-on Auto Amount Width for invoice and quotation preview/print.
+- [x] Add Lock Page Margins with cross-document/session persistence and disabled locked controls.
+- [x] Test locked margins, unlocking, and unchanged defaults.
+- [x] Add Delivery Notes and client Purchase Orders without reordering existing navigation.
+- [x] Connect delivery notes to invoices and purchase orders with pre-filled project details.
+- [x] Verify creation, links, and delivery-note preview/PDF with existing page settings.
+- [x] Add year-filtered Reports and a chunked yearly summary/records PDF export.
+- [x] Verify yearly filtering, calculations, progress, download contents, and unchanged document printing.
+- [x] Add invoice-year filtering, summary, and combined full-invoice PDF download.
+- [x] Verify invoice filtering, batched PDF generation, page starts, and unchanged single-invoice printing.
+- [ ] Add persistent Typography & Layout settings below Company Profile.
+- [ ] Apply font size, column visibility/order, custom columns, row density and item pagination to document previews/printing.
+- [ ] Verify settings persistence, drag ordering, print pagination and unchanged default document structure.
